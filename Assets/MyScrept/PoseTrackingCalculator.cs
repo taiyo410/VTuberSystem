@@ -55,12 +55,6 @@ public class PoseTrackingCalculator : MonoBehaviour
     private float dxPrev = 0.0f;            //前回の平滑化後の速さ
 
     private Dictionary<MediaPipePoseParameter, Vector3> mediaPipeParameters = new Dictionary<MediaPipePoseParameter, Vector3>();
-    //public float LeftEyeBlink { get; private set; }
-    //public float RightEyeBlink { get; private set; }
-    //public float MouthForm { get; private set; }
-    //public float MouthOpen { get; private set; }
-    //public float EyeBallX { get; private set; }
-    //public float EyeBallY { get; private set; }
 
     public IReadOnlyDictionary<MediaPipePoseParameter, Vector3> BlendShapeValues
     {
@@ -142,8 +136,6 @@ public class PoseTrackingCalculator : MonoBehaviour
             //フィルターをかけて滑らかにする
             BodyAngleZ = Filter(angleZ, Time.deltaTime);
             BodyAngleY = Filter(angleY, Time.deltaTime);
-
-            Debug.Log($"BodyAngleX: {BodyAngleX}, BodyAngleY: {BodyAngleY}, BodyAngleZ: {BodyAngleZ}");
         } 
     }
 

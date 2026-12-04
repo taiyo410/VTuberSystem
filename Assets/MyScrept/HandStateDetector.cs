@@ -34,22 +34,22 @@ public class HandStateDetector : MonoBehaviour
             return;
         }
 
-       // foreach (var handLandmark in handLandmarks)
-       // {
-            if (handLandmarks == null || handLandmarks.Count < 21)
-            {
-                return; // ランドマークが不足している場合はスキップ
-            }
-            //始めに検出した手のランドマークを取得
-            List<NormalizedLandmark> landmarks = handLandmarks[0].landmarks;
+        // foreach (var handLandmark in handLandmarks)
+        // {
+        //手が検出されない場合はスキップ
+        if (handLandmarks == null)
+        {
+            return; // ランドマークが不足している場合はスキップ
+        }
+        //始めに検出した手のランドマークを取得
+        List<NormalizedLandmark> landmarks = handLandmarks[0].landmarks;
 
-            // 指の状態を判定
-            isFingerExtended[(int)FingerType.Thumb] = IsFingerExtendedCalc(landmarks[1], landmarks[2], landmarks[3], landmarks[4]); // 親指
-            isFingerExtended[(int)FingerType.Index] = IsFingerExtendedCalc(landmarks[5], landmarks[6], landmarks[7], landmarks[8]); // 人差し指
-            isFingerExtended[(int)FingerType.Middle] = IsFingerExtendedCalc(landmarks[9], landmarks[10], landmarks[11], landmarks[12]); // 中指
-            isFingerExtended[(int)FingerType.Ring] = IsFingerExtendedCalc(landmarks[13], landmarks[14], landmarks[15], landmarks[16]); // 薬指
-            isFingerExtended[(int)FingerType.Pinky] = IsFingerExtendedCalc(landmarks[17], landmarks[18], landmarks[19], landmarks[20]); // 小指
-        //}
+        // 指の状態を判定
+        isFingerExtended[(int)FingerType.Thumb] = IsFingerExtendedCalc(landmarks[1], landmarks[2], landmarks[3], landmarks[4]); // 親指
+        isFingerExtended[(int)FingerType.Index] = IsFingerExtendedCalc(landmarks[5], landmarks[6], landmarks[7], landmarks[8]); // 人差し指
+        isFingerExtended[(int)FingerType.Middle] = IsFingerExtendedCalc(landmarks[9], landmarks[10], landmarks[11], landmarks[12]); // 中指
+        isFingerExtended[(int)FingerType.Ring] = IsFingerExtendedCalc(landmarks[13], landmarks[14], landmarks[15], landmarks[16]); // 薬指
+        isFingerExtended[(int)FingerType.Pinky] = IsFingerExtendedCalc(landmarks[17], landmarks[18], landmarks[19], landmarks[20]); // 小指
     }
 
     public bool IsPointing(IList<NormalizedLandmarks> landmarks)

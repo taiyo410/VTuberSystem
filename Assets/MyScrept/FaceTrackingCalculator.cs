@@ -84,12 +84,6 @@ public class FaceTrackingCalculator : MonoBehaviour
     public float FaceAngleZ { get; private set; }
 
     private Dictionary<MediaPipeFaceParameter, float> mediaPipeParameters = new Dictionary<MediaPipeFaceParameter, float>();
-    //public float LeftEyeBlink { get; private set; }
-    //public float RightEyeBlink { get; private set; }
-    //public float MouthForm { get; private set; }
-    //public float MouthOpen { get; private set; }
-    //public float EyeBallX { get; private set; }
-    //public float EyeBallY { get; private set; }
 
     public IReadOnlyDictionary<MediaPipeFaceParameter, float> BlendShapeValues
     {

@@ -7,6 +7,7 @@ using UnityEngine;
 [CustomPropertyDrawer(typeof(FaceParameterMapping))]
 public class MediaPipeParamDrawer: PropertyDrawer
 {
+    private int selectedIndex = 4;
     public override void OnGUI(Rect position,SerializedProperty property, GUIContent label)
     {
         //inspectorÇÃê›íËÇénÇﬂÇÈ
@@ -28,6 +29,9 @@ public class MediaPipeParamDrawer: PropertyDrawer
         position.y += height + spacing;
 
         EditorGUI.PropertyField(position,faceParts);
+        position.y += height + spacing;
+
+        EditorGUI.PropertyField(position,sensitivity);
         position.y += height + spacing;
 
         FaceParts category = (FaceParts)faceParts.enumValueIndex;
@@ -66,6 +70,6 @@ public class MediaPipeParamDrawer: PropertyDrawer
     GUIContent label)
     {
         return (EditorGUIUtility.singleLineHeight +
-                EditorGUIUtility.standardVerticalSpacing) * 3;
+                EditorGUIUtility.standardVerticalSpacing) * selectedIndex;
     }
 }

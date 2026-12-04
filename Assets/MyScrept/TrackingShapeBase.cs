@@ -1,6 +1,8 @@
 using UnityEngine;
 using Live2D.Cubism.Core;
+using Live2D.Cubism.Framework.Motion;
 using System.Collections.Generic;
+using Live2D.Cubism.Framework;
 
 public enum FaceParts
 {
@@ -121,11 +123,19 @@ public abstract class TrackingShapeBase : MonoBehaviour
     //呼吸
     public CubismParameter localBreath;
 
+    //トラッキング計算クラスの参照
     protected FaceTrackingCalculator faceTrackingCalculator;
     protected PoseTrackingCalculator poseTrackingCalculator;
 
+    //Live2Dのアニメーションの取得
+    private MotionController motionController;
+
     [SerializeField]private List<FaceParameterMapping> parameterMappings;
     [SerializeField]private List<PoseParameterMapping> poseParameterMappings;
+    private float fadeTime = 1.0f; // フェードイン・フェードアウトの時間
+    private float currentFadeTime=1.0f;
+    private float targetFadeTime=1.0f;
+
     private float breathCnt = 0.0f;
 
     // Start is called once before the first execution of Update after the MonoBehaviour is created
@@ -137,6 +147,7 @@ public abstract class TrackingShapeBase : MonoBehaviour
         {
             faceTrackingCalculator.AddMediaPipeParameter(mapping.blendShapeName, 0f); // 初期値を設定
         }
+        motionController = FindAnyObjectByType<MotionController>();
     }
 
 
@@ -144,6 +155,22 @@ public abstract class TrackingShapeBase : MonoBehaviour
     {
         UpdateFaceTrackingData();
         UpdatePoseTrackingData();
+
+        if (motionController.IsPlaySpecificAnimation())
+        {
+            //アニメーション中の顔パラメーターはトラッキングを優先する
+            localFaceAngleX.BlendToValue(CubismParameterBlendMode.Override, 0.0f, 0.0f);
+            localFaceAngleY.BlendToValue(CubismParameterBlendMode.Override, 0.0f, 0.0f);
+            localFaceAngleZ.BlendToValue(CubismParameterBlendMode.Override, 0.0f, 0.0f);
+            foreach (var mapping in parameterMappings)
+            {
+                if (mapping.live2DParam != null)
+                {
+                    mapping.live2DParam.BlendToValue(CubismParameterBlendMode.Override, 0.0f, 0.0f);
+                }
+            }
+
+        }
     }
     public void UpdateFaceTrackingData()
     {
@@ -191,15 +218,20 @@ public abstract class TrackingShapeBase : MonoBehaviour
         float angleY = SmoothParameter(localBodyAngleY.Value, targetAngleY, smoothFactor);
         float angleZ = SmoothParameter(localBodyAngleZ.Value, targetAngleZ, smoothFactor);
 
-        if (localBodyAngleX != null) localBodyAngleX.Value = Mathf.Clamp(angleX, -10f, 10f); // X軸の回転角度を-10度から10度に制限
-        if (localBodyAngleY != null) localBodyAngleY.Value = Mathf.Clamp(angleY, -10f, 10f);
-        if (localBodyAngleZ != null) localBodyAngleZ.Value = Mathf.Clamp(angleZ, -10f, 10f);
+        //クランプ処理を適用して、角度の範囲を制限する
+        float clampedAngleX = Mathf.Clamp(angleX, -10f, 10f);
+        float clampedAngleY = Mathf.Clamp(angleY, -10f, 10f);
+        float clampedAngleZ = Mathf.Clamp(angleZ, -10f, 10f);
+
+        if (localBodyAngleX != null) Apply(localBodyAngleX, clampedAngleX);
+        if (localBodyAngleY != null) Apply(localBodyAngleY, clampedAngleY);
+        if (localBodyAngleZ != null) Apply(localBodyAngleZ, clampedAngleZ);
 
         //呼吸のパラメータを更新
         if (localBreath != null)
         {
             breathCnt += Time.deltaTime;
-            localBreath.Value = Mathf.Lerp(0.0f,1.0f,Mathf.Sin(breathCnt));
+            //localBreath.Value = Mathf.Lerp(0.0f,1.0f,Mathf.Sin(breathCnt));
         }
     }
     private float SmoothParameter(float currentValue, float targetValue, float smoothFactor)
@@ -214,6 +246,16 @@ public abstract class TrackingShapeBase : MonoBehaviour
             return currentValue;
         }
         return targetValue;
+    }
+    public void SetTrackingEnable(bool enable)
+    {
+        targetFadeTime = enable ? 1.0f : 0.0f;
+    }
+
+    public void Apply(CubismParameter parameter,float trackedValue)
+    {
+        currentFadeTime=Mathf.MoveTowards(currentFadeTime, targetFadeTime, Time.deltaTime / fadeTime);
+        parameter.BlendToValue(CubismParameterBlendMode.Override, trackedValue, currentFadeTime);
     }
     protected abstract void UpdateLive2DParameters();
 }
