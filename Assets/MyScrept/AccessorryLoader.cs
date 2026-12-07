@@ -5,10 +5,12 @@ using System.IO;
 
 public class AccessorryLoader : MonoBehaviour
 {
+    AccessoryManager accessoryManager; // AccessoryManagerのインスタンスを保持する変数
+
     // Start is called once before the first execution of Update after the MonoBehaviour is created
     void Start()
     {
-        
+        accessoryManager = FindAnyObjectByType<AccessoryManager>(); // AccessoryManagerのインスタンスを取得
     }
 
     // Update is called once per frame
@@ -50,8 +52,9 @@ public class AccessorryLoader : MonoBehaviour
             new Rect(0, 0, texture.width, texture.height),
             new Vector2(0.5f, 0.5f));
 
-        //UIに表示
-        
+        //UIに表示するためにManagerのImageコンポーネントに設定する
+        accessoryManager.AddAccessoryImage(sprite);
+
 
     }
 }

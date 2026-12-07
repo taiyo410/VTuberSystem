@@ -34,13 +34,12 @@ public class HandStateDetector : MonoBehaviour
             return;
         }
 
-        // foreach (var handLandmark in handLandmarks)
-        // {
         //手が検出されない場合はスキップ
         if (handLandmarks == null)
         {
             return; // ランドマークが不足している場合はスキップ
         }
+
         //始めに検出した手のランドマークを取得
         List<NormalizedLandmark> landmarks = handLandmarks[0].landmarks;
 
