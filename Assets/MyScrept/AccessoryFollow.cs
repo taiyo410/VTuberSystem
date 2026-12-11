@@ -30,4 +30,15 @@ public class AccessoryFollow : MonoBehaviour
         drawable = null;
         return false;
     }
+
+    public void FollowAccessoryToModel(CubismDrawable drawable)
+    {
+        //if (drawable == null) return;
+        //// アクセサリーのワールド座標をスクリーン座標に変換
+        //Vector3 screenPos = mainCamera.WorldToScreenPoint(accessoryWorldPos);
+        //// スクリーン座標をモデルのローカル座標に変換
+        //Vector3 localPos = drawable.transform.InverseTransformPoint(mainCamera.ScreenToWorldPoint(screenPos));
+        //// アクセサリーの位置をモデルのローカル座標に設定
+        //transform.position = drawable.transform.TransformPoint(localPos);
+    }
 }
