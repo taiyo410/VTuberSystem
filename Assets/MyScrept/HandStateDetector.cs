@@ -1,9 +1,10 @@
-using UnityEngine;
+using Mediapipe.Tasks.Components.Containers;
 using Mediapipe.Tasks.Vision.HandDetector;
+using Mediapipe.Tasks.Vision.HandLandmarker;
 using Mediapipe.Unity.Sample.HandLandmarkDetection;
 using System.Collections;
 using System.Collections.Generic;
-using Mediapipe.Tasks.Components.Containers;
+using UnityEngine;
 
 public enum FingerType
 {
@@ -29,19 +30,20 @@ public class HandStateDetector : MonoBehaviour
     {
         //1番はじめに検出した手を取得する
         List<NormalizedLandmarks> handLandmarks = handLandmarker.CurrentHandLandmarkerResult.handLandmarks;
-        if (IsPointing(handLandmarks))
+
+        //ランドマーク数が21未満もしくは手が検出されない場合はスキップ
+        if (!IsPointing(handLandmarks))
         {
             return;
         }
 
-        //手が検出されない場合はスキップ
-        if (handLandmarks == null)
-        {
-            return; // ランドマークが不足している場合はスキップ
-        }
-
         //始めに検出した手のランドマークを取得
         List<NormalizedLandmark> landmarks = handLandmarks[0].landmarks;
+        if(landmarks.Count < 21)
+        {
+            return; // ランドマークが不足している場合は処理を中断
+        }
+
 
         // 指の状態を判定
         isFingerExtended[(int)FingerType.Thumb] = IsFingerExtendedCalc(landmarks[1], landmarks[2], landmarks[3], landmarks[4]); // 親指
@@ -53,7 +55,7 @@ public class HandStateDetector : MonoBehaviour
 
     public bool IsPointing(IList<NormalizedLandmarks> landmarks)
     {
-        if (landmarks == null || landmarks.Count < 21)
+        if (landmarks == null || landmarks.Count < 1)
         {
             return false; // ランドマークが不足している場合はfalseを返す
         }

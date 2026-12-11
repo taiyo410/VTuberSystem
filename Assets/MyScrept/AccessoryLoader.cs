@@ -3,7 +3,7 @@ using UnityEngine.UI;
 using SFB;
 using System.IO;
 
-public class AccessorryLoader : MonoBehaviour
+public class AccessoryLoader : MonoBehaviour
 {
     AccessoryManager accessoryManager; // AccessoryManagerのインスタンスを保持する変数
 

@@ -82,19 +82,6 @@ public class PoseTrackingCalculator : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        //if (poseLandmarkerRunner.CurrentPoseLandmarkerResult.poseLandmarks!=null &&
-        //    poseLandmarkerRunner.CurrentPoseLandmarkerResult.poseLandmarks.Count > 0)
-        //{
-        //    var poseShapes = poseLandmarkerRunner.CurrentPoseLandmarkerResult.poseLandmarks[0].landmarks;
-        //    foreach (var poseShape in poseShapes)
-        //    {
-        //        //MediaPipe‚Ì•¶š—ñ‚©‚ç—ñ‹“Œ^‚É•ÏŠ·‚µA•ÏŠ·‚ª¬Œ÷‚µ‚½‚çŒ‹‰Ê‚ğ”½‰f‚·‚é
-        //        if (System.Enum.TryParse(poseShape.name, out MediaPipePoseParameter result))
-        //        {
-        //            mediaPipeParameters[result] = new Vector3(poseShape.x, poseShape.y, poseShape.z);
-        //        }
-        //    }
-        //}
         //Œ¨‚Ì‰ñ“]Šp“x‚ğŒvZ
         UpdateShoulderTransformForMediaPipe(poseLandmarkerRunner.CurrentPoseLandmarkerResult);
 
